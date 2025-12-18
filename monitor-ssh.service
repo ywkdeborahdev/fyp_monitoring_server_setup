@@ -1,0 +1,14 @@
+[Unit]
+Description=Monitor SSH Journal Logs
+# This service will start after the SSH service is active
+After=ssh.service
+
+[Service]
+# The command to execute
+ExecStart=/root/monitor_ssh_journal.sh
+# Restart the service automatically if it fails
+Restart=always
+
+[Install]
+# This service should be started at the multi-user system level
+WantedBy=multi-user.target
